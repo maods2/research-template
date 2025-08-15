@@ -1,6 +1,7 @@
+from utils.checkpoint_utils import generate_experiment_folder
+
 import logging
 import os
-from utils.checkpoint_utils import generate_experiment_folder
 
 
 def setup_logger(config):

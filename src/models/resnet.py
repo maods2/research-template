@@ -1,12 +1,10 @@
-import torch
 from torchvision import models
+from torchvision.models import ResNet18_Weights
+from torchvision.models import ResNet34_Weights
+from torchvision.models import ResNet50_Weights
 
+import torch
 import torch.nn as nn
-from torchvision.models import (
-    ResNet18_Weights,
-    ResNet34_Weights,
-    ResNet50_Weights,
-)
 
 
 class ResNet18(nn.Module):

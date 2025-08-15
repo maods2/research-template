@@ -2,8 +2,8 @@
 https://arxiv.org/pdf/2408.00738
 https://huggingface.co/paige-ai/Virchow2
 """
-import sys
 import os
+import sys
 
 
 sys.path.append(
@@ -11,12 +11,12 @@ sys.path.append(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     )
 )
+from src.utils.checkpoint_utils import load_full_model
+
+import os
+import timm
 import torch
 import torch.nn as nn
-import timm
-import os
-
-from src.utils.checkpoint_utils import load_full_model
 
 
 class Virchow2(nn.Module):
@@ -25,10 +25,10 @@ class Virchow2(nn.Module):
         super(Virchow2, self).__init__()
 
         self.backbone = load_full_model(
-            model_name=model_name, 
-            save_dir=model_name, 
+            model_name=model_name,
+            save_dir=model_name,
             map_location='cpu',
-            artifact_dir=artifact_dir
+            artifact_dir=artifact_dir,
         )
 
     def forward(self, x, only_cls_token=True):
@@ -49,10 +49,10 @@ class Virchow2(nn.Module):
 
 
 if __name__ == '__main__':
-    from huggingface_hub import login, hf_hub_download
+    from huggingface_hub import hf_hub_download
+    from huggingface_hub import login
 
     # login()
-
     # os.makedirs(local_dir, exist_ok=True)  # create directory if it does not exist
     # hf_hub_download("paige-ai/Virchow2", filename="pytorch_model.bin", local_dir=local_dir, force_download=True)
     model = Virchow2()

@@ -1,9 +1,10 @@
-from torch.utils.data import DataLoader
 from dataloaders.dataset import StandardImageDataset
+from dataloaders.dataset_contrastive import ContrastiveDataset
 from dataloaders.dataset_fewshot import FewShotFolderDataset
 from dataloaders.dataset_terumo import TerumoImageDataset
-from dataloaders.dataset_triplet import MixedTripletDataset, TripletDataset
-from dataloaders.dataset_contrastive import ContrastiveDataset
+from dataloaders.dataset_triplet import MixedTripletDataset
+from dataloaders.dataset_triplet import TripletDataset
+from torch.utils.data import DataLoader
 
 
 def get_dataloader(config, transform_train, transforms_test):

@@ -8,26 +8,34 @@ sys.path.append(
 
 
 from src.models.autoencoder import Autoencoder
-from src.models.resnet import ResNet18, ResNet34, ResNet50
 from src.models.clip import CLIP
-from src.models.triplet_resnet import TripletResNet, ResNet
-from src.models.dino import DINO, DINOv2
-from src.models.uni import UNI
-from src.models.virchow2 import Virchow2
-from src.models.vit import ViT, TripletViT
+from src.models.dino import DINO
+from src.models.dino import DINOv2
 from src.models.fsl_models import WrappedFsl
 from src.models.phikon import Phikon
+from src.models.resnet import ResNet18
+from src.models.resnet import ResNet34
+from src.models.resnet import ResNet50
 from src.models.supcon_models import ProjectionHead
+from src.models.triplet_resnet import ResNet
+from src.models.triplet_resnet import TripletResNet
+from src.models.uni import UNI
+from src.models.virchow2 import Virchow2
+from src.models.vit import TripletViT
+from src.models.vit import ViT
 from src.utils.checkpoint_utils import load_checkpoint
 
 
 MODEL_REGISTRY = {}
 
+
 def register_model(name):
     def decorator(cls):
         MODEL_REGISTRY[name] = cls
         return cls
+
     return decorator
+
 
 from src.models.mynet import MyNet  # Import after registry is defined
 
@@ -215,7 +223,6 @@ def get_model(model_config):
 
     else:
         raise ValueError(f'Model {model_name} is not supported')
-
 
     if model_config['load_checkpoint']:
         load_checkpoint(model_config['checkpoint_path'], model)

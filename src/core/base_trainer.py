@@ -1,16 +1,21 @@
-from abc import ABC, abstractmethod
-from typing import Any, Callable, Dict, List, Optional, Union
-
-import torch
-from torch.utils.data import DataLoader
-import numpy as np
-from tqdm import tqdm
-
+from abc import ABC
+from abc import abstractmethod
 from core.metric_base import MetricLoggerBase
+from torch.utils.data import DataLoader
+from tqdm import tqdm
+from typing import Any
+from typing import Callable
+from typing import Dict
+from typing import List
+from typing import Optional
+from typing import Union
 from utils.checkpoint_utils import save_model_and_log_artifact
 from utils.dataloader_utils import create_balanced_db_and_query
 from utils.embedding_utils import load_or_create_embeddings
 from utils.metrics_utils import compute_metrics
+
+import numpy as np
+import torch
 
 
 class BaseTrainer(ABC):

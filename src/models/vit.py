@@ -1,9 +1,10 @@
-import torch
-from torchvision.models import ViT_B_16_Weights
-import torchvision.models as models
 from torch import nn
-import torch.nn.functional as F
+from torchvision.models import ViT_B_16_Weights
+
 import timm
+import torch
+import torch.nn.functional as F
+import torchvision.models as models
 
 
 class ViT(nn.Module):

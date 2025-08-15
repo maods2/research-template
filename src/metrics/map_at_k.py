@@ -1,16 +1,18 @@
-import time
+from pathlib import Path
+
 import json
 import os
-from pathlib import Path
 import sys
+import time
 
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from core.metric_base import MetricBase
-import torch
-import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
+
+import numpy as np
+import torch
 
 
 class MapAtK(MetricBase):
@@ -220,13 +222,13 @@ class MapAtK(MetricBase):
 
 
 if __name__ == '__main__':
-    import albumentations as A
     from albumentations.pytorch import ToTensorV2
-    from torch.utils.data import DataLoader
     from dataloaders.dataset_terumo import TerumoImageDataset
-    import torchvision.models as models
-    import torch.nn as nn
+    from torch.utils.data import DataLoader
 
+    import albumentations as A
+    import torch.nn as nn
+    import torchvision.models as models
     import tqdm
 
     class SimpleLogger:

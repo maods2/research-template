@@ -1,10 +1,12 @@
 import os
 import sys
 
+
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from dataloaders.dataset import StandardImageDataset
-import torch
+
 import cv2
+import torch
 
 
 class ContrastiveDataset(StandardImageDataset):

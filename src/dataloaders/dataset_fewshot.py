@@ -1,19 +1,21 @@
+from albumentations.pytorch import ToTensorV2
+from pathlib import Path
+from PIL import Image
+from torch.utils.data import Dataset
+from tqdm import tqdm
+from typing import Any
+from typing import Dict
+from typing import List
+from typing import Tuple
+
+import albumentations as A
+import cv2
+import numpy as np
 import os
 import random
-from pathlib import Path
-import cv2
-import torch
-import numpy as np
-from typing import List, Tuple
-from typing import Dict, Any
-from torch.utils.data import Dataset
-import albumentations as A
-from albumentations.pytorch import ToTensorV2
-from PIL import Image
-from tqdm import tqdm
-
-import os
 import sys
+import torch
+
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from dataloaders.dataset import StandardImageDataset
@@ -239,9 +241,10 @@ if __name__ == '__main__':
     import sys
 
     sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-    import albumentations as A
     from albumentations.pytorch import ToTensorV2
     from torch.utils.data import DataLoader
+
+    import albumentations as A
 
     root_dir = './datasets/final/glomerulo/train'
     custom_mapping = {

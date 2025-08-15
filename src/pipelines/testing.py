@@ -1,7 +1,7 @@
 from factories.dataset_factory import get_dataloader
-from factories.transform_factory import get_transforms
 from factories.model_factory import get_model
 from factories.test_pipeline_factory import get_test_function
+from factories.transform_factory import get_transforms
 from utils.logger import setup_logger
 from utils.metric_logger import setup_metric_logger
 

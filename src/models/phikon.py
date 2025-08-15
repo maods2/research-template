@@ -4,8 +4,8 @@ https://huggingface.co/owkin/phikon
 https://www.medrxiv.org/content/10.1101/2023.07.21.23292757v3
 https://arxiv.org/pdf/2409.09173
 """
-import sys
 import os
+import sys
 
 
 sys.path.append(
@@ -13,11 +13,12 @@ sys.path.append(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     )
 )
+from src.utils.checkpoint_utils import load_full_model
+
+import os
+import timm
 import torch
 import torch.nn as nn
-import timm
-import os
-from src.utils.checkpoint_utils import load_full_model
 
 
 class Phikon(nn.Module):
@@ -27,10 +28,10 @@ class Phikon(nn.Module):
 
         # Load pretrained DINO model from timm
         self.backbone = load_full_model(
-            model_name=model_name, 
-            save_dir=model_name, 
+            model_name=model_name,
+            save_dir=model_name,
             map_location='cpu',
-            artifact_dir=artifact_dir
+            artifact_dir=artifact_dir,
         )
 
     def forward(self, x):
@@ -42,5 +43,4 @@ if __name__ == '__main__':
     model = Phikon('phikon')
     x = torch.randn(1, 3, 224, 224)
     output = model(x)
-    print(output.shape) 
-    
+    print(output.shape)

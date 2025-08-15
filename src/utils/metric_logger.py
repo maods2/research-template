@@ -1,5 +1,5 @@
-import sys
 import os
+import sys
 
 
 sys.path.append(
@@ -8,13 +8,14 @@ sys.path.append(
     )
 )
 
-import json
 from core.metric_base import MetricLoggerBase
-import mlflow
 from datetime import datetime
-from typing import Dict, Optional
-
+from typing import Dict
+from typing import Optional
 from utils.checkpoint_utils import generate_experiment_folder
+
+import json
+import mlflow
 
 
 class MLFlowMetricLogger(MetricLoggerBase):

@@ -1,6 +1,8 @@
-import argparse
+from pipelines import testing
+from pipelines import training
 from utils.config_loader import load_config
-from pipelines import testing, training
+
+import argparse
 
 
 def main(args):

@@ -1,16 +1,15 @@
-import random
-import os
-from pathlib import Path
-from typing import Tuple
-
-import torch
-from torch.utils.data import Dataset
-import cv2
-import numpy as np
-import albumentations as A
-
 from dataloaders.dataset import StandardImageDataset
 from dataloaders.dataset_terumo import TerumoImageDataset
+from pathlib import Path
+from torch.utils.data import Dataset
+from typing import Tuple
+
+import albumentations as A
+import cv2
+import numpy as np
+import os
+import random
+import torch
 
 
 class TripletDataset(StandardImageDataset):

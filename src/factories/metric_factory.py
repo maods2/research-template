@@ -1,13 +1,17 @@
-from typing import Dict, List
+from typing import Dict
+from typing import List
+
 import importlib
 
 
 METRIC_REGISTRY = {}
 
+
 def register_metric(name):
     def decorator(cls):
         METRIC_REGISTRY[name] = cls
         return cls
+
     return decorator
 
 

@@ -1,5 +1,6 @@
-import torch
 from torch import nn
+
+import torch
 
 
 class ProjectionHead(nn.Module):

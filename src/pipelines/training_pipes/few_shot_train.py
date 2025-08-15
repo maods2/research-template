@@ -1,17 +1,18 @@
-from tqdm import tqdm
-import torch
-from torch.nn import functional as F
 from core.base_trainer import BaseTrainer
-from utils.checkpoint_utils import save_model_and_log_artifact
 from core.metric_base import MetricLoggerBase
-
-from typing import Dict, Any, Callable, Tuple
+from torch.nn import functional as F
 from torch.utils.data import DataLoader
-import numpy as np
 from tqdm import tqdm
-
+from typing import Any
+from typing import Callable
+from typing import Dict
+from typing import Tuple
+from utils.checkpoint_utils import save_model_and_log_artifact
 from utils.dataloader_utils import create_balanced_db_and_query
 from utils.metrics_utils import compute_metrics
+
+import numpy as np
+import torch
 
 
 class FewShotTrain(BaseTrainer):

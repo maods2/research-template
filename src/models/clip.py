@@ -1,6 +1,7 @@
+from transformers import CLIPVisionModel
+
 import torch
 import torch.nn as nn
-from transformers import CLIPVisionModel
 
 
 class CLIP(nn.Module):

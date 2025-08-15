@@ -1,14 +1,17 @@
 import sys
 
+
 sys.path.append('/workspaces/master-research-image-retrieval/src')
+from metrics.precision_at_k import PrecisionAtK
+from torch.utils.data import DataLoader
+from torchvision.models import resnet50
+from torchvision.models import ResNet50_Weights
+
 import torch
-import torchvision.transforms as transforms
 import torch.nn as nn
 import torchvision.datasets as datasets
-from torch.utils.data import DataLoader
-from torchvision.models import resnet50, ResNet50_Weights
+import torchvision.transforms as transforms
 
-from metrics.precision_at_k import PrecisionAtK
 
 # Define dataset and transformations
 def get_dataloader(dataset_name='CIFAR10', train=True, batch_size=64):

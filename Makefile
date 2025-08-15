@@ -77,10 +77,10 @@ download-models:
 # Linting Targets
 # ============================
 lint:
-	blue ./src ./demo && isort ./src ./demo
+	blue ./src && isort ./src
 
 lint-diff:
-	blue --check --diff ./src ./demo && isort --check --diff ./src ./demo
+	blue --check --diff ./src && isort --check --diff ./src
 
 # ============================
 # Cleaning Target

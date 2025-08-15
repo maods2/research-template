@@ -1,12 +1,22 @@
 from core.base_pipeline import BasePipeline
-from dataloaders.dataset_fewshot import SupportSetDataset
 from core.metric_base import MetricLoggerBase
+from dataloaders.dataset_fewshot import SupportSetDataset
 from pipelines.training_pipes.few_shot_train import FewShotTrain
 from torch.utils.data import DataLoader
+
 import torch
 
+
 class FSLTestingPipeline(BasePipeline):
-    def __init__(self, model, train_loader, test_loader, config, logger, metric_logger: MetricLoggerBase):
+    def __init__(
+        self,
+        model,
+        train_loader,
+        test_loader,
+        config,
+        logger,
+        metric_logger: MetricLoggerBase,
+    ):
         self.model = model
         self.train_loader = train_loader
         self.test_loader = test_loader

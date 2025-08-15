@@ -1,7 +1,8 @@
-import torch
-from torch.utils.data import Subset
 from collections import defaultdict
+from torch.utils.data import Subset
+
 import random
+import torch
 
 
 def create_balanced_subset(dataset, total_samples, seed=42):
@@ -80,7 +81,8 @@ def create_balanced_db_and_query(
 
 if __name__ == '__main__':
     # Example dataset
-    from torchvision import datasets, transforms
+    from torchvision import datasets
+    from torchvision import transforms
 
     transform = transforms.Compose([transforms.ToTensor()])
     dataset = datasets.FakeData(transform=transform, size=600, num_classes=5)

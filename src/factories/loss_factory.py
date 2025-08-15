@@ -1,15 +1,13 @@
-import torch.nn as nn
-
-from losses.triplet_loss import AdaptiveTripletLoss
+from losses.contrastive_loss import ArcFaceLoss
+from losses.contrastive_loss import MultiSimilarityLoss
+from losses.contrastive_loss import NPairLoss
+from losses.contrastive_loss import NTXentLoss
+from losses.contrastive_loss import ProxyNCALoss
+from losses.contrastive_loss import SupConLoss
 from losses.prototypical_loss import PrototypicalLoss
-from losses.contrastive_loss import (
-    NTXentLoss,
-    SupConLoss,
-    ProxyNCALoss,
-    MultiSimilarityLoss,
-    ArcFaceLoss,
-    NPairLoss,
-)
+from losses.triplet_loss import AdaptiveTripletLoss
+
+import torch.nn as nn
 
 
 def get_loss(loss_config):

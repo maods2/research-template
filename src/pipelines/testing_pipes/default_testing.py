@@ -1,11 +1,21 @@
 from core.base_pipeline import BasePipeline
-from factories.metric_factory import get_metrics
 from core.metric_base import MetricLoggerBase
+from factories.metric_factory import get_metrics
 from utils.embedding_utils import load_or_create_embeddings
+
 import torch
 
+
 class DefaultTestingPipeline(BasePipeline):
-    def __init__(self, model, train_loader, test_loader, config, logger, metric_logger: MetricLoggerBase):
+    def __init__(
+        self,
+        model,
+        train_loader,
+        test_loader,
+        config,
+        logger,
+        metric_logger: MetricLoggerBase,
+    ):
         self.model = model
         self.train_loader = train_loader
         self.test_loader = test_loader

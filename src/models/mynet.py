@@ -1,12 +1,15 @@
+from src.core.base_model import BaseModel
+
 import torch
 import torch.nn as nn
-from src.core.base_model import BaseModel
+
 
 # Local registry to avoid circular import
 try:
     from src.factories.model_factory import register_model
 except ImportError:
     register_model = lambda name: (lambda cls: cls)
+
 
 @register_model('mynet')
 class MyNet(nn.Module, BaseModel):

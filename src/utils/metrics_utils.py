@@ -1,13 +1,14 @@
-from typing import Dict, Any, Callable, Optional
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import classification_report
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import f1_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+from typing import Any
+from typing import Callable
+from typing import Dict
+from typing import Optional
 
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    confusion_matrix,
-    classification_report,
-)
 import numpy as np
 
 

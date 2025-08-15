@@ -1,12 +1,15 @@
-import time
-from typing import Dict, Tuple, Any
 from factories.transform_factory import get_transforms
-import torch
-from torch.utils.data import DataLoader, Subset
-import numpy as np
-import torch
+from torch.utils.data import DataLoader
+from torch.utils.data import Subset
 from tqdm import tqdm
+from typing import Any
+from typing import Dict
+from typing import Tuple
+
+import numpy as np
 import os
+import time
+import torch
 
 
 def invert_dict(d):
