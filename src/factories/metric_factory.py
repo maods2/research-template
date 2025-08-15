@@ -2,6 +2,15 @@ from typing import Dict, List
 import importlib
 
 
+METRIC_REGISTRY = {}
+
+def register_metric(name):
+    def decorator(cls):
+        METRIC_REGISTRY[name] = cls
+        return cls
+    return decorator
+
+
 def get_metrics(testing_config: Dict) -> List:
     """
     Constructs test pipelines based on the provided testing configuration.

@@ -21,8 +21,18 @@ from src.models.supcon_models import ProjectionHead
 from src.utils.checkpoint_utils import load_checkpoint
 
 
+MODEL_REGISTRY = {}
+
+def register_model(name):
+    def decorator(cls):
+        MODEL_REGISTRY[name] = cls
+        return cls
+    return decorator
+
 def get_model(model_config):
     model_name = model_config['name']
+    if model_name in MODEL_REGISTRY:
+        return MODEL_REGISTRY[model_name](**model_config)
 
     if model_name == 'resnet':
         model = ResNet(model_name=model_config['model_name'])
