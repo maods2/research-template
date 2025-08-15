@@ -1,5 +1,5 @@
 from typing import Dict, Any
-from pipelines.testing_pipes.fsl_testing import FSLTestingPipeline
+from pipelines.testing_pipes.few_shot_testing import FSLTestingPipeline
 from pipelines.testing_pipes.default_testing import DefaultTestingPipeline
 
 # If you have a default OOP pipeline, import and use it here

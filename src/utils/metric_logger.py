@@ -9,7 +9,7 @@ sys.path.append(
 )
 
 import json
-from metrics.metric_base import MetricLoggerBase
+from core.metric_base import MetricLoggerBase
 import mlflow
 from datetime import datetime
 from typing import Dict, Optional

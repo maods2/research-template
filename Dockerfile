@@ -69,6 +69,6 @@ RUN pip install torch torchvision torchaudio --index-url https://download.pytorc
 #     tensorboard \
 #     jupyter notebook
 
-COPY requirements2.txt requirements2.txt
+COPY requirements.txt requirements.txt
 # Install Google Cloud Dependencies
 RUN pip install -r requirements.txt

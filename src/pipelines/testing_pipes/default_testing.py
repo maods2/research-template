@@ -1,6 +1,6 @@
 from core.base_pipeline import BasePipeline
 from factories.metric_factory import get_metrics
-from metrics.metric_base import MetricLoggerBase
+from core.metric_base import MetricLoggerBase
 from utils.embedding_utils import load_or_create_embeddings
 import torch
 

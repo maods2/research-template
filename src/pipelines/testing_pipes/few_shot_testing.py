@@ -1,6 +1,6 @@
 from core.base_pipeline import BasePipeline
 from dataloaders.dataset_fewshot import SupportSetDataset
-from metrics.metric_base import MetricLoggerBase
+from core.metric_base import MetricLoggerBase
 from pipelines.training_pipes.few_shot_train import FewShotTrain
 from torch.utils.data import DataLoader
 import torch

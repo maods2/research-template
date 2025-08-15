@@ -29,8 +29,11 @@ def register_model(name):
         return cls
     return decorator
 
+from src.models.mynet import MyNet  # Import after registry is defined
+
+
 def get_model(model_config):
-    model_name = model_config['name']
+    model_name = model_config.get('model_name', model_config.get('name'))
     if model_name in MODEL_REGISTRY:
         return MODEL_REGISTRY[model_name](**model_config)
 
@@ -70,80 +73,80 @@ def get_model(model_config):
         backbone = DINO(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'dinov2_fsl':
         backbone = DINOv2(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'clip_fsl':
         backbone = CLIP(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'vit_fsl':
         backbone = ViT(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'uni_fsl':   # Pathology Foundation Model
         backbone = UNI(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'UNI2-h_fsl':   # Pathology Foundation Model
         backbone = UNI(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'virchow2_fsl':   # Pathology Foundation Model
         backbone = Virchow2(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'resnet_fsl':   # Pathology Foundation Model
-        backbone = ResNet(model_name=model_config['model_name'])
+        backbone = ResNet(model_name=model_config['arch_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'phikon_fsl':   # Pathology Foundation Model
         backbone = Phikon(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     elif model_name == 'phikon-v2_fsl':   # Pathology Foundation Model
         backbone = Phikon(model_name=model_config['model_name'])
         model = WrappedFsl(
             backbone,
-            hidden_dim=model_config['hidden_dim'],
-            embedding_dim=model_config['embedding_dim'],
+            hidden_dim=model_config.get('hidden_dim', 512),
+            embedding_dim=model_config.get('embedding_dim', 128),
         )
 
     ################### Triplet Models #################################################
@@ -206,6 +209,9 @@ def get_model(model_config):
             decoder_h=model_config.get('decoder_h', 8),
             decoder_w=model_config.get('decoder_w', 8),
         )
+
+    elif model_name == 'mynet':
+        model = MyNet(**model_config)
 
     else:
         raise ValueError(f'Model {model_name} is not supported')

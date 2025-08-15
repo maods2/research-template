@@ -6,7 +6,7 @@ from torch.utils.data import DataLoader
 import numpy as np
 from tqdm import tqdm
 
-from metrics.metric_base import MetricLoggerBase
+from core.metric_base import MetricLoggerBase
 from utils.checkpoint_utils import save_model_and_log_artifact
 from utils.dataloader_utils import create_balanced_db_and_query
 from utils.embedding_utils import load_or_create_embeddings

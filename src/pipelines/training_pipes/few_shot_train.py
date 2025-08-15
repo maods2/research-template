@@ -1,9 +1,9 @@
 from tqdm import tqdm
 import torch
 from torch.nn import functional as F
-from pipelines.training_pipes.base_trainer import BaseTrainer
+from core.base_trainer import BaseTrainer
 from utils.checkpoint_utils import save_model_and_log_artifact
-from metrics.metric_base import MetricLoggerBase
+from core.metric_base import MetricLoggerBase
 
 from typing import Dict, Any, Callable, Tuple
 from torch.utils.data import DataLoader

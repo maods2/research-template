@@ -1,6 +1,6 @@
 import time
 from typing import Dict, Tuple, Any
-from dataloaders.transform_factory import get_transforms
+from factories.transform_factory import get_transforms
 import torch
 from torch.utils.data import DataLoader, Subset
 import numpy as np

@@ -6,5 +6,5 @@
 # run docker image
 docker run -it --rm --gpus all \
   --shm-size=16g \
-  -v "$(pwd)":/workspaces/master-research-image-retrieval \
+  -v "$(pwd)":/workspaces/research-template \
   retrieval-gpu-experiments 
