@@ -13,8 +13,8 @@ data:
 
 # Model configuration
 model:
-  name: autoencoder_resnet
-  model_name: resnet50
+  model_name: resnet_fsl
+  arch_name: resnet50
   freeze_params: true
   encoder_dim: 2048
   decoder_channels: 2048
@@ -39,7 +39,7 @@ optimizer:
 # Training configuration
 training:
   pipeline: "train_few_shot_leaning"
-  epochs: 100
+  epochs: 1
   lr_scheduler:
     name: "step_lr"
     step_size: 10

@@ -7,7 +7,7 @@ import sys
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from metrics.metric_base import MetricBase
+from core.metric_base import MetricBase
 import torch
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
